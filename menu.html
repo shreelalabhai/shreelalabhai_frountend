@@ -1,149 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu | Shree Lala Bhai</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <style>
+    /* Menu Page Styles */
+    .menu-hero {
+      background: linear-gradient(135deg, #fff9f5 0%, #f7fbff 100%);
+      padding-top: 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,107,0,0.1)"/><circle cx="20" cy="30" r="1" fill="rgba(255,107,0,0.05)"/><circle cx="80" cy="70" r="1.5" fill="rgba(255,107,0,0.08)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .menu-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .menu-hero h1 {
+      font-size: 3rem;
+      color: #ff6b00;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-hero p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .special-selection {
+      background: #fff;
+      padding: 4rem 0;
+    }
+  </style>
 </head>
+
 <body>
   <!-- Header -->
-<header class="site-header">
+  <header class="site-header">
     <div class="container header-inner">
-        <a href="#home" class="logo">Shree Lala Bhai</a>
-        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
-            <span class="hamburger"></span>
-        </button>
-        <nav id="main-nav" class="main-nav" role="navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+      <a href="#home" class="logo"><img src="assets/images/logo.png" alt="Shree Lala Bhai Restaurant" /></a>
+      <nav id="main-nav" class="main-nav" role="navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-</header>
-      <main class="page-content">
-      <section class="section menu-section">
+  </header>
+
+  <!-- Menu Hero Section -->
+  <section class="menu-hero">
+    <div class="menu-hero-content">
+      <h1>Our Menu</h1>
+      <p>Discover our delicious range of authentic Indian beverages and snacks, crafted with love and tradition</p>
+    </div>
+  </section>
+
+      <section id="special-selection" class="section special-selection">
         <div class="container">
-          <h1 class="page-title">Our Menu</h1>
-          <div class="menu-grid modern-menu">
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/bunmaska.jpg" alt="Bun Muska">
-    <div class="menu-card-content">
-      <h3>Bun Muska</h3>
-      <p>Soft, fluffy buns generously slathered with creamy Amul butter, perfect for pairing with your favorite Amruttulya tea and coffee.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/kesarlassi.jpg" alt="Kesar Lassi">
-    <div class="menu-card-content">
-      <h3>Kesar Lassi</h3>
-      <p>A royal indulgence crafted to refresh your soul. Made with creamy curd, infused with the richness of saffron, and served with love.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/jaggerytea.jpg" alt="Jaggery Tea">
-    <div class="menu-card-content">
-      <h3>Jaggery Tea</h3>
-      <p>A wholesome twist to your chai experience! Sweetened naturally with rich, golden jaggery, this tea is a perfect blend of health and taste.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/tea.jpg" alt="Amruttulya Tea">
-    <div class="menu-card-content">
-      <h3>Amruttulya Tea</h3>
-      <p>A brew that transcends the ordinary! Blending the finest tea leaves with rich spices, this divine cup of chai is crafted to perfection.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/coffee.jpg" alt="Milkyway Coffee">
-    <div class="menu-card-content">
-      <h3>Milkyway Coffee</h3>
-      <p>Offers a rich, smooth, and satisfying brew that awakens your senses and gives you comfort in every sip.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/sodashikanji.jpg" alt="Soda Shikanji">
-    <div class="menu-card-content">
-      <h3>Soda Shikanji</h3>
-      <p>A sweet, refreshing drink that blends the tangy flavours of lemon with a mix of different spices and the fizz of carbonated water.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/AlbeeraLemon.jpg" alt="Albela Lemon">
-    <div class="menu-card-content">
-      <h3>Albela Lemon</h3>
-      <p>The perfect blend of lemon and fizz. Take a break from the heat and savor our refreshing lemon drink.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-  <div class="menu-card modern-menu-card">
-    <img src="assets/images/punjabijeera.jpg" alt="Punjabi Jeera">
-    <div class="menu-card-content">
-      <h3>Punjabi Jeera</h3>
-      <p>Refreshingly desi, irresistibly fizzy! A refreshing blend of tradition and sparkle, infused with the earthy, aromatic flavour of jeera.</p>
-      <button class="add-to-cart-btn">Add to Cart</button>
-    </div>
-  </div>
-</div>
+          <div class="section-header">
+            <h2>Our <span>Special</span> Menu</h2>
+          </div>
+          <div class="beverages-grid">
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/sodashikanji.jpg');">
+                <span class="beverage-tag">Bestseller</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Soda Shikanji</h3>
+                <p>Our signature lemon soda with a blend of Indian spices and herbs. Its zesty and refreshing taste makes it a perfect thirst-quencher.</p>
+              </div>
+            </div>
+
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/punjabijeera.jpg');">
+                <span class="beverage-tag">New</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Punjabi Jeera</h3>
+                <p>"Introducing Punjabi Jeera—a refreshing blend of tradition and sparkle! Refresh your senses with our new carbonated delight, where the authentic taste of jeera meets the sparkle of a new generation.</p>
+              </div>
+            </div>
+
+             <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/AlbeeraLemon.jpg');">
+                <span class="beverage-tag">Beverage</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Albela Lemon</h3>
+                <p>Albela Lemon "Sip, smile, repeat! 🍋 Introducing Albela Lemon, the perfect blend of lemon and fizz. So take a break from the heat and savour our refreshing</p>
+              </div>
+            </div>
+
+
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/tea.jpg');">
+                <span class="beverage-tag">Popular</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Amruttulya Tea</h3>
+                <p>A brew that transcends the ordinary! Each sip is a tribute to timeless traditions and unmatched flavour.</p>
+              </div>
+            </div>
+
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/coffee.jpg');">
+                <span class="beverage-tag">Special</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Milkyway Coffee</h3>
+                <p>Milkyway  coffee offers a rich, smooth, and satisfying brew that awakens your senses. And gives you comfort in every sip.</p>
+              </div>
+            </div>
+
+
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/JaggeryTea.jpg');">
+                <span class="beverage-tag">Special Hot </span>
+              </div>
+              <div class="beverage-info">
+                <h3>Jaggery Tea</h3>
+                <p>Traditional Indian tea with a perfect blend of spices and jaggery</p>
+              </div>
+            </div>
+
+
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/kesarLassi.jpg');">
+                <span class="beverage-tag">Most Wanted Lassi</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Kesar Lassi</h3>
+                <p>Kesar Lassi is a royal indulgence crafted to refresh your soul. Made with creamy curd, infused with the richness of saffron, and served with love</p>
+              </div>
+            </div>
+
+
+            <div class="beverage-card">
+              <div class="beverage-img" style="background-image: url('assets/images/bunmaska.jpg');">
+                <span class="beverage-tag">Special Snack</span>
+              </div>
+              <div class="beverage-info">
+                <h3>Bun Muska</h3>
+                <p>Soft, fluffy buns generously slathered with creamy Amul butter, perfect for pairing with your favorite amruttulya tea and coffee.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-    </main>
-  </div>
-  <!-- Footer -->
-<footer class="site-footer">
-    <div class="container footer-grid">
-        <div class="footer-about">
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-about">
             <h3>Shree Lala Bhai</h3>
-            <p>Authentic Indian Taste Since 1990</p>
-        </div>
-        <nav class="footer-links">
+            <p>Serving the Best Since 1911</p>
+          </div>
+          <nav class="footer-links">
             <h4>Quick Links</h4>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
             </ul>
-        </nav>
-        <div class="footer-contact">
+          </nav>
+          <div class="footer-contact">
             <h4>Opening Hours</h4>
             <p>Monday - Sunday: 10am - 10:30pm</p>
             <h4>Contact Us</h4>
             <address>
-                <p>Near Madar gate Police Choki,<br>Nala Bazaar Road,<br>Ajmer 305001</p>
-                <p>Phone: +91 98291 72632 / 90248 64907<br>Email: <a href="mailto:Shreelalabhai@gmail.com">Shreelalabhai@gmail.com</a></p>
+              <p>Near Madar gate Police Choki,<br>Nala Bazaar Road,<br>Ajmer 305001</p>
+              <p>Tel :- +0145-4068935 <br>Phone: +91 98291 72632 / 90248 64907<br>Email: <a
+                  href="mailto:Shreelalabhai@gmail.com">Shreelalabhai@gmail.com</a></p>
             </address>
             <div class="social-links">
-                <a href="https://www.instagram.com/shreelalabhai?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><circle cx="12" cy="12" r="5.5" stroke="#fff" stroke-width="2"/><rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2"/><circle cx="18" cy="6" r="1" fill="#fff"/></svg>
-                </a>
-                <a href="https://youtube.com/@shreelalabhai?si=fdngzAU5qMlqy-Xn" aria-label="YouTube" target="_blank">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2"/><path d="M10 9.5v5l4-2.5-4-2.5z" fill="#fff"/></svg>
-                </a>
-                <a href="https://www.facebook.com/share/1A2BhRNm2f/?mibextid=wwXIfr" aria-label="Facebook" target="_blank">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2"/><path d="M16 12h-2v8h-3v-8H9v-3h2V8.5A3.5 3.5 0 0 1 14.5 5H17v3h-2.5A.5.5 0 0 0 14 8.5V9h3v3z" fill="#fff"/></svg>
-                </a>
+              <a href="https://www.instagram.com/shreelalabhai?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                aria-label="Instagram" target="_blank">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+                  <circle cx="12" cy="12" r="5.5" stroke="#fff" stroke-width="2" />
+                  <rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2" />
+                  <circle cx="18" cy="6" r="1" fill="#fff" />
+                </svg>
+              </a>
+              <a href="https://youtube.com/@shreelalabhai?si=fdngzAU5qMlqy-Xn" aria-label="YouTube" target="_blank">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2" />
+                  <path d="M10 9.5v5l4-2.5-4-2.5z" fill="#fff" />
+                </svg>
+              </a>
+              <a href="https://www.facebook.com/share/1A2BhRNm2f/?mibextid=wwXIfr" aria-label="Facebook"
+                target="_blank">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2" />
+                  <path d="M16 12h-2v8h-3v-8H9v-3h2V8.5A3.5 3.5 0 0 1 14.5 5H17v3h-2.5A.5.5 0 0 0 14 8.5V9h3v3z"
+                    fill="#fff" />
+                </svg>
+              </a>
             </div>
+          </div>
         </div>
-    </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2025 Shree Lala Bhai. All rights reserved.</p>
+        <div class="footer-bottom">
+          <div class="container">
+            <p>&copy; 2025 Shree Lala Bhai. All rights reserved By THECODECREATER</p>
+          </div>
         </div>
-    </div>
-</footer>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="js/script.js" defer></script>
+      </footer>
+      <script src="js/script.js" defer></script>
 </body>
+
 </html>

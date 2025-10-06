@@ -245,7 +245,84 @@ function handleKeyDown(e) {
     }
 }
 
-// Removed testimonials code
+// Testimonials functionality
+function initTestimonials() {
+    const testimonials = [
+        {
+            name: 'Priya Sharma',
+            role: 'Food Blogger',
+            rating: 5,
+            text: 'Amazing food and exceptional service! The butter chicken was absolutely divine.',
+            image: 'https://images.unsplash.com/photo-1494790108755-2616b612b17c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'
+        },
+        {
+            name: 'Rajesh Kumar',
+            role: 'Regular Customer',
+            rating: 5,
+            text: 'Best restaurant in town! The ambiance and food quality is outstanding.',
+            image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'
+        },
+        {
+            name: 'Anita Singh',
+            role: 'Food Critic',
+            rating: 5,
+            text: 'Authentic flavors and perfect presentation. Highly recommended!',
+            image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'
+        }
+    ];
+    
+    const testiWrap = document.querySelector('.testi-wrap');
+    const testiTrack = document.querySelector('.testi-track');
+    const testiDots = document.querySelector('.testi-dots');
+    
+    if (!testiWrap || !testiTrack) return;
+    
+    // Create testimonial cards
+    testimonials.forEach((testimonial, index) => {
+        const card = document.createElement('div');
+        card.className = 'testi-card';
+        card.innerHTML = `
+            <div class="testi-inner">
+                <div class="testi-avatar">
+                    <img src="${testimonial.image}" alt="${testimonial.name}" loading="lazy">
+                </div>
+                <div class="testi-quote">
+                    ${testimonial.text}
+                </div>
+                <div class="testi-author">${testimonial.name}</div>
+                <div class="testi-role">${testimonial.role}</div>
+                <div class="testi-rating">
+                    ${'★'.repeat(testimonial.rating)}
+                </div>
+            </div>
+        `;
+        testiTrack.appendChild(card);
+        testimonialCards.push(card);
+    });
+    
+    // Create dots
+    const totalDots = Math.ceil(testimonials.length / getVisibleTestimonials());
+    for (let i = 0; i < totalDots; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'dot';
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToTestimonial(i * getVisibleTestimonials()));
+        testiDots.appendChild(dot);
+    }
+    
+    // Initialize position
+    goToTestimonial(0);
+    
+    // Set up navigation buttons
+    const prevBtn = document.querySelector('.t-prev');
+    const nextBtn = document.querySelector('.t-next');
+    
+    if (prevBtn) prevBtn.addEventListener('click', () => navigateTestimonials('prev'));
+    if (nextBtn) nextBtn.addEventListener('click', () => navigateTestimonials('next'));
+    
+    // Update on window resize
+    window.addEventListener('resize', updateTestimonialPosition);
+}
 
 function getVisibleTestimonials() {
     if (window.innerWidth >= 1200) return 3;
